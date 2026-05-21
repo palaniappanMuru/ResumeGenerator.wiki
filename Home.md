@@ -36,16 +36,29 @@ Seasoned professionals with decades of deep experience face critical friction wh
 ---
 
 ## 3. Goals & Success Metrics
-*Define what victory looks like. How will we know this feature actually solved the problem?*
 
-### Business Goals
-* [Goal 1, e.g., Increase day-1 retention for new sign-ups.]
+
+### Strategic Goals
+* Maximize Candidate Market Velocity: Dramatically compress the time it takes for an experienced candidate to discover an open role or contract and deploy a flawlessly tailored, high-converting application.
+
+* De-Commoditize Executive Experience: Protect and elevate the candidate's personal brand by ensuring the AI-generated outputs highlight strategic business impact ($ value, % efficiencies, scale) rather than just technical keywords.
+
+* Ensure Frictional Algorithmic Safety: Guarantee that resumes effortlessly clear modern enterprise Applicant Tracking Systems (ATS) without requiring manual keyword tweaking.
+
+* Bridge Market Capability Gaps: Turn job rejections or skill mismatches into an active upskilling pipeline, keeping the user continuously aligned with shifting market demands.
 
 ### Key Performance Indicators (KPIs)
-| Metric | Current Baseline | Target / Success Criteria |
-| :--- | :--- | :--- |
-| *[e.g., Onboarding Completion Rate]* | *[45%]* | *[>65% within 30 days of launch]* |
-| *[e.g., Drop-off Rate on Step 2]* | *[30%]* | *[<10%]* |
+
+
+| Focus Area | Key Performance Indicator (KPI) | Success Threshold (Target) |
+| --- | --- | --- |
+| **Executive Narrative & Impact** | **Quantified Achievement Density** | **100%** of generated professional experience bullet points must contain at least one quantifiable business outcome metric (Revenue, Cost, Scale, or Efficiency) mapped directly from the asset database. |
+| **Freelance Marketplace Speed** | **Toptal Pitch Generation Velocity** | **Less than 45 seconds** to ingest a freelance job description and output a complete, context-aware, tailored proposal. |
+| **Freelance Conversion** | **Proposal Hook Rate** | Achieve a **>40% response or interview invitation rate** from clients on freelance platforms using generated pitches. |
+| **Algorithmic Bypassing** | **Baseline ATS Semantic Score** | Maintain an automated pass-through floor of **80% to 85%** on enterprise ATS simulators *without* triggering mechanical repetition or degrading human readability. |
+| **Inbound Sourcing Optimization** | **Profile Search Appearance Index** | Achieve a **>35% increase** in recruiter search appearances for targeted high-level keywords within 30 days of deploying the AI-optimized LinkedIn profile matrix. |
+| **Upskilling Plan Utility** | **Roadmap Actionability Score** | **>85% user validation score** on the accuracy, timeline feasibility, and material relevance of the generated gap-closing roadmap. |
+| **System Trust (Guardrail)** | **Data Hallucination Rate** | **0% Tolerance (Strict Guardrail).** The generation engine must strictly restrict data synthesis to the ground-truth user database; it is barred from inventing metrics, clients, or dates. |
 
 ---
 
