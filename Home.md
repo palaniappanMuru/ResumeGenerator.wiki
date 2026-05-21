@@ -105,7 +105,6 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 **Epic - High-Velocity Freelance Pitching:**
 
-**User Story:** As a Strategic Candidate, I want to feed a live freelance contract description (e.g., from Toptal) into the engine so that it can instantly synthesize a hyper-personalized proposal pitch using my verified historical proof-of-work vectors in under 45 seconds.
 ---
 
 ## 5. Functional Requirements & Scope
