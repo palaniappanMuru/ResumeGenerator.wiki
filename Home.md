@@ -104,6 +104,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 **User Story:** As a Strategic Candidate, I want the engine to evaluate my database against a target JD and—if I fall short—provide an actionable, time-bound learning roadmap to acquire and prove the missing skills.
 
 **Epic - High-Velocity Freelance Pitching:**
+**User Story:** As a Strategic Candidate, I want the engine to evaluate my database against a target JD and—if I fall short—provide an actionable, time-bound learning roadmap to acquire and prove the missing skills.
 
 ---
 
