@@ -47,7 +47,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 * Bridge Market Capability Gaps: Turn job rejections or skill mismatches into an active upskilling pipeline, keeping the user continuously aligned with shifting market demands.
 
-### Key Performance Indicators (KPIs)
+### Success Metrics
 
 
 | Focus Area | Key Performance Indicator (KPI) | Success Threshold (Target) |
