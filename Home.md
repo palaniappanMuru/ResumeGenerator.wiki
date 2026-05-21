@@ -114,16 +114,8 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 | Feature Area | Must Have (MVP) | Should Have / Could Have |
 | --- | --- | --- |
-| **Ingestion** | • PDF/Docx text parsing<br>
-
-<br>• Automated deduplication logic<br>
-
-<br>• Centralized property-graph storage | • Visual interactive graph interface (seeing how your skills connect to your history). |
-| **Generation** | • JD text input field<br>
-
-<br>• Custom STAR-format resume output<br>
-
-<br>• 45-second Toptal pitch synthesis | • Automatic URL scraping (just paste a Toptal or LinkedIn job link instead of copying the text). |
+| **Ingestion** | • PDF/Docx text parsing<br><br>• Automated deduplication logic<br><br>• Centralized property-graph storage | • Visual interactive graph interface (seeing how your skills connect to your history).|
+| **Generation** | • JD text input field<br><br>• Custom STAR-format resume output<br><br>• 45-second Toptal pitch synthesis | • Automatic URL scraping (just paste a Toptal or LinkedIn job link instead of copying the text). |
 | **Analysis** | • Core ATS score check (80-85%)<br>
 
 <br>• Direct gap identification | • Generation of a step-by-step practical upskilling schedule with estimated timelines. |
