@@ -21,16 +21,11 @@ Unlike basic, static template creators or shallow keyword-stuffing resume builde
 
 * **The High-Velocity Pitch Engine**: Contextually scans premium freelance marketplaces (such as Toptal), retrieves matching proof-of-work vectors from the database, and synthesizes tailored, hyper-precise contract pitches in under 45 seconds.
 
-When a critical skill gap blocks a target role, the engine automatically reverse-engineers the requirement to output a time-bound, hyper-practical upskilling roadmap. The Condenser effectively moves senior candidates away from manual formatting and positions them for maximum, omni-channel sourcing visibility and rapid contract acquisition.*
+When a critical skill gap blocks a target role, the engine automatically reverse-engineers the requirement to output a time-bound, hyper-practical upskilling roadmap. The Condenser effectively moves senior candidates away from manual formatting and positions them for maximum, omni-channel sourcing visibility and rapid contract acquisition.
 
 ---
 
 ## 2. The Problem Statement
-Here is the polished, direct Problem Statement with the specific numbers removed, framing it universally for any highly experienced professional:
-
----
-
-## Problem Statement
 
 Seasoned professionals with decades of deep experience face critical friction when navigating the modern enterprise and elite freelance job markets due to three fundamental bottlenecks:
 
