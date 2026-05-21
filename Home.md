@@ -110,15 +110,15 @@ Seasoned professionals with decades of deep experience face critical friction wh
 ---
 
 ## 5. Functional Requirements & Scope
-## 🟩 MoSCoW Feature Scope Matrix (For your PRD)
+## 🟩 MoSCoW Feature Scope Matrix 
+
+## 🟩 MoSCoW Feature Scope Matrix
 
 | Feature Area | Must Have (MVP) | Should Have / Could Have |
-| --- | --- | --- |
-| **Ingestion** | • PDF/Docx text parsing<br><br>• Automated deduplication logic<br><br>• Centralized property-graph storage | • Visual interactive graph interface (seeing how your skills connect to your history).|
-| **Generation** | • JD text input field<br><br>• Custom STAR-format resume output<br><br>• 45-second Toptal pitch synthesis | • Automatic URL scraping (just paste a Toptal or LinkedIn job link instead of copying the text). |
-| **Analysis** | • Core ATS score check (80-85%)<br>
-
-<br>• Direct gap identification | • Generation of a step-by-step practical upskilling schedule with estimated timelines. |
+| :--- | :--- | :--- |
+| **Data Ingestion & Graph Hub** | • PDF/Docx asynchronous text parser.<br>• Automated deduplication logic to merge overlapping CVs.<br>• Centralized, secure storage layer (Single-DB Native Graph-RAG).<br>• Manual input interface to add new standalone skills, metrics, and project stories. | • Visual interactive graph interface (click nodes to see how skills map to specific companies/projects).<br>• Automated document type auto-detection (CV vs. LinkedIn Export vs. Toptal tags). |
+| **Contextual Output Engine** | • Text input field to paste target Job Descriptions (JD).<br>• 45-second high-velocity Toptal pitch synthesis engine.<br>• JD-targeted executive resume generator utilizing the **STAR / Google X-Y-Z** formatting rules.<br>• Hard guardrail: 0% hallucination baseline (strictly bounded to ground-truth user database). | • Direct URL scraping (paste a Toptal or LinkedIn job link instead of copying and pasting raw text).<br>• Multi-format exports (.docx, clean Markdown, and PDF).<br>• LinkedIn InMail quick-response generation matrix. |
+| **Analysis & Guardrails** | • Built-in Critic-Generator loop to simulate and test outputs against an 80%-85% baseline ATS semantic score floor.<br>• Automated skill gap analyzer comparing the target JD against the active career graph. | • Automated, time-bound upskilling roadmap generation featuring curated learning milestones and timelines.<br>• Historical bullet-point optimizer that automatically flags non-quantified achievements and prompts the user for missing metrics ($ or %). |
 
 ## 6. Non-Functional Requirements (NFRs)
 *The technical constraints, performance guardrails, and compliance standards.*
