@@ -120,14 +120,39 @@ Seasoned professionals with decades of deep experience face critical friction wh
 | **Analysis & Guardrails** | • Built-in Critic-Generator loop to simulate and test outputs against an 80%-85% baseline ATS semantic score floor.<br>• Automated skill gap analyzer comparing the target JD against the active career graph. | • Automated, time-bound upskilling roadmap generation featuring curated learning milestones and timelines.<br>• Historical bullet-point optimizer that automatically flags non-quantified achievements and prompts the user for missing metrics ($ or %). |
 
 ## 6. Non-Functional Requirements (NFRs)
-*The technical constraints, performance guardrails, and compliance standards.*
+## ⚡ 1. Performance & Latency NFRs
 
-* **Performance:** [e.g., Page load time must be under 1.5 seconds on a 3G network.]
-* **Security & Privacy:** [e.g., All user data must be encrypted at rest; must comply with GDPR.]
-* **Scalability:** [e.g., System must support up to 10,000 concurrent active users.]
-* **Supported Platforms:** [e.g., iOS 15+, Android 12+, Chrome/Safari latest versions.]
+Because this tool is built for competitive, high-velocity environments, the output generation speed is your primary performance metric.
+
+* **Pitch Generation Speed:** The system must ingest a freelance job description, query the graph database, run the LLM synthesis engine, and output a complete proposal in **less than 45 seconds**.
+* **Resume Generation Speed:** A full, tailored executive resume must compile and render in **less than 90 seconds** (accounting for the multi-pass Critic-Generator agent loop).
+* **System Cold Starts:** When the serverless infrastructure (AWS Lambda) is idle, the first API call of the session must resolve in **less than 4.0 seconds**. Submitting subsequent actions during an active session must have a response latency of **less than 500 milliseconds** for database reads.
 
 ---
 
-## 7. UX/UI & User Flow
-*Link to wireframes, mockups, or insert text-based user flows here.*
+## 💰 2. Cost & Efficiency NFRs
+
+This is your tightest constraint. The system must be architected to prevent "runaway" API bills during heavy resume iterations.
+
+* **Idle Compute Cost:** The foundational infrastructure must cost **$0.00/month** when not actively being used by the user.
+* **Token Optimization Ceiling:** A single, end-to-end resume generation cycle (Graph query + Generator Agent pass + Critic Agent pass) must consume **no more than $0.15** in LLM token costs.
+* **Database Quota Ceiling:** The data schema must be optimized so that the entire consolidated history easily fits under the **50,000 node restriction** of the Neo4j AuraDB Free Tier.
+
+---
+
+## 🔒 3. Data Integrity & Reliability NFRs (The "Truth" Layer)
+
+Even though the information is not highly confidential, you cannot afford to have the AI misrepresent your career history or output broken files.
+
+* **Zero Hallucination Bounding:** The LLM orchestration layer must employ a strict **0% hallucination guardrail**. The system is strictly barred from inventing metrics, project dates, or company names that do not explicitly exist in your ground-truth database.
+* **Idempotent Ingestion:** If you upload the exact same CV file twice, the ingestion pipeline must recognize it as a duplicate and make **0 changes** to the database, preventing duplicate nodes.
+* **Local Backups:** The system must provide a one-click mechanism to export the entire Graph database state into a single, standard human-readable format (like a JSON file or a Cypher script) to allow for zero-cost local backups.
+
+---
+
+## 🛠️ 4. Maintainability & Usability NFRs
+
+* **Single-Command Deployment:** Because it is a 1-user project, the entire infrastructure stack (Frontend, Backend, Database schemas) must deploy via a single command string using standard infrastructure-as-code or server less frameworks.
+* **UI Scannability:** The interface must be responsive and optimized to display complex text side-by-side (Target Job Description on one side, Generated Draft on the other) on a standard desktop monitor without horizontal scrolling.
+
+---
