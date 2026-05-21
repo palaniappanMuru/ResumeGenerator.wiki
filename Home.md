@@ -110,9 +110,8 @@ Seasoned professionals with decades of deep experience face critical friction wh
 ---
 
 ## 5. Functional Requirements & Scope
-## 🟩 MoSCoW Feature Scope Matrix 
 
-## 🟩 MoSCoW Feature Scope Matrix
+##  MoSCoW Feature Scope Matrix
 
 | Feature Area | Must Have (MVP) | Should Have / Could Have |
 | :--- | :--- | :--- |
