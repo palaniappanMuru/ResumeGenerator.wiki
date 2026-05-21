@@ -63,45 +63,69 @@ Seasoned professionals with decades of deep experience face critical friction wh
 ---
 
 ## 4. User Personas & User Stories
-*Bridge the gap between user needs and engineering tasks.*
 
 ### Target Personas
-* **[Persona Name/Type]:** [Brief 1-sentence description, e.g., "The Casual Scroller — logs in quickly, expects instant gratification, easily distracted."]
+👥 The Two Core Personas
+1. **The Data Architect** (The Ingestion State)
+* **Persona Profile**: The user acting as an archivist of their own career. They possess a massive, messy trail of professional history (100+ raw CV iterations, a dense LinkedIn profile, specific Toptal skill tags) and need to centralize it without losing hidden achievements or context.
+
+* **Core Goal**: Build a single, clean, hyper-structured "Ground Truth" career database with zero data loss or redundancy.
+
+* **Pain Points**: Manually cross-referencing decades of old project details; fear of forgetting small but critical project wins; dealing with repetitive info across different resume versions.
+
+2. **The Strategic Candidate** (The Output State)
+* **Persona Profile**: The user acting as an active applicant or high-velocity freelancer. When a premium job description (JD) or Toptal contract drops, they need to react instantly, transforming their massive history into a lethal, contextual, high-impact application asset.
+
+* **Core Goal**: Generate highly optimized, impact-dense resumes and freelance pitches tailored perfectly to a target JD in under 45 seconds.
+
+* **Pain Points**: The exhaustion of manually rewriting resumes for every application; lagging behind faster bidders on freelance platforms; triggering algorithmic rejections from modern semantic ATS filters.
 
 ### User Stories
-* **As a** [type of user], **I want to** [perform an action], **so that** [I can achieve a specific benefit].
-* **As a** [type of user], **I want to** [perform an action], **so that** [I can achieve a specific benefit].
+## **Module 1: Knowledge Graph Ingestion & Consolidation (The Data Architect)**
+**Epic - Multi-Source Parsing & Merging:**
 
+**User Story:** As a Data Architect, I want to upload multiple files (100+ legacy CV versions, LinkedIn data, Toptal skill lists) so that the system can automatically parse, merge, and deduplicate my history into one unified record.
+
+**Epic - Semantic Enrichment (Stories & Skills):**
+
+**User Story:** As a Data Architect, I want to easily add new standalone skills or project stories over time, so that the underlying database automatically connects them to the right companies, timelines, and technical frameworks.
+
+**Epic - Metric-First Verification:**
+
+**User Story:** As a Data Architect, I want the system to flag and prioritize historical bullet points that contain quantified business metrics ($ or %), so that my highest-leverage achievements are never buried.
+
+## Module 2: Contextual Generation Engine (The Strategic Candidate)
+**Epic - JD-Targeted Executive Resume Synthesis:**
+
+**User Story:** As a Strategic Candidate, I want to paste a target Job Description so that the AI can instantly generate a tailored, impact-driven resume that clears an 80%-85% ATS score baseline while maintaining my unique executive voice.
+
+**Epic - Gap Analysis & Predictive Upskilling:**
+
+**User Story:** As a Strategic Candidate, I want the engine to evaluate my database against a target JD and—if I fall short—provide an actionable, time-bound learning roadmap to acquire and prove the missing skills.
+
+**Epic - High-Velocity Freelance Pitching:**
+
+**User Story:** As a Strategic Candidate, I want to feed a live freelance contract description (e.g., from Toptal) into the engine so that it can instantly synthesize a hyper-personalized proposal pitch using my verified historical proof-of-work vectors in under 45 seconds.
 ---
 
 ## 5. Functional Requirements & Scope
-*Detail exactly what needs to be built. Use the MoSCoW method to prevent scope creep.*
+## 🟩 MoSCoW Feature Scope Matrix (For your PRD)
 
-### 🟩 Must Have (MVP Scope)
-*Crucial requirements. The product cannot launch without these.*
-* **FR-1: [Requirement Title]**
-  * *Description:* [Detailed breakdown of how the feature behaves.]
-  * *Acceptance Criteria:*
-    * [ ] Criteria A (e.g., "User can authenticate using their Google account.")
-    * [ ] Criteria B
-* **FR-2: [Requirement Title]**
-  * *Description:* [...]
+| Feature Area | Must Have (MVP) | Should Have / Could Have |
+| --- | --- | --- |
+| **Ingestion** | • PDF/Docx text parsing<br>
 
-### 🟨 Should Have
-*High-value items that are important but can be deferred to a V1.1 if timelines compress.*
-* **FR-3: [Requirement Title]**
-  * *Description:* [...]
+<br>• Automated deduplication logic<br>
 
-### 🟦 Could Have
-*Nice-to-have features or "delighters" that aren't critical.*
-* **FR-4: [Requirement Title]**
+<br>• Centralized property-graph storage | • Visual interactive graph interface (seeing how your skills connect to your history). |
+| **Generation** | • JD text input field<br>
 
-### 🟥 Won't Have (Explicitly Out of Scope)
-*Explicitly state what is NOT being built in this release to manage stakeholder expectations.*
-* [e.g., Support for tablet orientation (Mobile only for V1)]
-* [e.g., Apple Pay integration (Credit Card only for V1)]
+<br>• Custom STAR-format resume output<br>
 
----
+<br>• 45-second Toptal pitch synthesis | • Automatic URL scraping (just paste a Toptal or LinkedIn job link instead of copying the text). |
+| **Analysis** | • Core ATS score check (80-85%)<br>
+
+<br>• Direct gap identification | • Generation of a step-by-step practical upskilling schedule with estimated timelines. |
 
 ## 6. Non-Functional Requirements (NFRs)
 *The technical constraints, performance guardrails, and compliance standards.*
