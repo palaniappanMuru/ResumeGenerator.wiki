@@ -64,7 +64,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 ## 4. User Personas & User Stories
 
-### Target Personas
+## Target Personas
 👥 The Two Core Personas
 1. **The Data Architect** (The Ingestion State)
 * **Persona Profile**: The user acting as an archivist of their own career. They possess a massive, messy trail of professional history (100+ raw CV iterations, a dense LinkedIn profile, specific Toptal skill tags) and need to centralize it without losing hidden achievements or context.
@@ -80,8 +80,8 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 * **Pain Points**: The exhaustion of manually rewriting resumes for every application; lagging behind faster bidders on freelance platforms; triggering algorithmic rejections from modern semantic ATS filters.
 
-### User Stories
-## **Module 1: Knowledge Graph Ingestion & Consolidation (The Data Architect)**
+## User Stories
+### **Module 1: Knowledge Graph Ingestion & Consolidation (The Data Architect)**
 **Epic - Multi-Source Parsing & Merging:**
 
 **User Story:** As a Data Architect, I want to upload multiple files (100+ legacy CV versions, LinkedIn data, Toptal skill lists) so that the system can automatically parse, merge, and deduplicate my history into one unified record.
@@ -94,7 +94,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 **User Story:** As a Data Architect, I want the system to flag and prioritize historical bullet points that contain quantified business metrics ($ or %), so that my highest-leverage achievements are never buried.
 
-## **Module 2: Contextual Generation Engine (The Strategic Candidate)**
+### **Module 2: Contextual Generation Engine (The Strategic Candidate)**
 **Epic - JD-Targeted Executive Resume Synthesis:**
 
 **User Story:** As a Strategic Candidate, I want to paste a target Job Description so that the AI can instantly generate a tailored, impact-driven resume that clears an 80%-85% ATS score baseline while maintaining my unique executive voice.
@@ -111,7 +111,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 ## 5. Functional Requirements & Scope
 
-##  MoSCoW Feature Scope Matrix
+###  MoSCoW Feature Scope Matrix
 
 | Feature Area | Must Have (MVP) | Should Have / Could Have |
 | :--- | :--- | :--- |
@@ -120,7 +120,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 | **Analysis & Guardrails** | • Built-in Critic-Generator loop to simulate and test outputs against an 80%-85% baseline ATS semantic score floor.<br>• Automated skill gap analyzer comparing the target JD against the active career graph. | • Automated, time-bound upskilling roadmap generation featuring curated learning milestones and timelines.<br>• Historical bullet-point optimizer that automatically flags non-quantified achievements and prompts the user for missing metrics ($ or %). |
 
 ## 6. Non-Functional Requirements (NFRs)
-## ⚡ 1. Performance & Latency NFRs
+### ⚡ 1. Performance & Latency NFRs
 
 Because this tool is built for competitive, high-velocity environments, the output generation speed is your primary performance metric.
 
@@ -130,7 +130,7 @@ Because this tool is built for competitive, high-velocity environments, the outp
 
 ---
 
-## 💰 2. Cost & Efficiency NFRs
+### 💰 2. Cost & Efficiency NFRs
 
 This is your tightest constraint. The system must be architected to prevent "runaway" API bills during heavy resume iterations.
 
@@ -140,7 +140,7 @@ This is your tightest constraint. The system must be architected to prevent "run
 
 ---
 
-## 🔒 3. Data Integrity & Reliability NFRs (The "Truth" Layer)
+### 🔒 3. Data Integrity & Reliability NFRs (The "Truth" Layer)
 
 Even though the information is not highly confidential, you cannot afford to have the AI misrepresent your career history or output broken files.
 
@@ -150,7 +150,7 @@ Even though the information is not highly confidential, you cannot afford to hav
 
 ---
 
-## 🛠️ 4. Maintainability & Usability NFRs
+###  🛠️ 4. Maintainability & Usability NFRs
 
 * **Single-Command Deployment:** Because it is a 1-user project, the entire infrastructure stack (Frontend, Backend, Database schemas) must deploy via a single command string using standard infrastructure-as-code or server less frameworks.
 * **UI Scannability:** The interface must be responsive and optimized to display complex text side-by-side (Target Job Description on one side, Generated Draft on the other) on a standard desktop monitor without horizontal scrolling.
