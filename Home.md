@@ -26,10 +26,17 @@ When a critical skill gap blocks a target role, the engine automatically reverse
 ---
 
 ## 2. The Problem Statement
-*Describe the exact pain point the user or the business is facing. Avoid talking about the solution here; focus purely on the friction.*
-* **What is the problem?** [e.g., Users are dropping off during the onboarding flow because it takes too long.]
-* **Who faces this problem?** [e.g., First-time mobile app users.]
-* **What is the business impact?** [e.g., Lower activation rates and wasted ad spend.]
+Here is the polished, direct Problem Statement with the specific numbers removed, framing it universally for any highly experienced professional:
+
+---
+
+## Problem Statement
+
+Seasoned professionals with decades of deep experience face critical friction when navigating the modern enterprise and elite freelance job markets due to three fundamental bottlenecks:
+
+* **The Data Bloat & Loss Problem:** Long career histories, diverse self-taught skills, and complex business achievements are inherently unstructured. They become lost in fragmented, legacy text documents or over-diluted in multi-page resumes, failing to cleanly capture a candidate’s true executive value.
+* **The "Commoditizing" ATS Trap:** Standard AI keyword-stuffing tools strip away an executive’s personal brand and leadership narrative to satisfy Applicant Tracking System algorithms. Conversely, manually balancing a highly sophisticated leadership narrative against automated ATS semantic filters requires continuous, high-error-rate iteration for every single application.
+* **The Freelance Ingestion Deficit:** Elite contract marketplaces like Toptal operate on speed and hyper-specific tactical execution. Experienced professionals cannot manually isolate, context-match, and synthesize a massive career history into a high-conversion proposal fast enough to beat competing bidders.
 
 ---
 
