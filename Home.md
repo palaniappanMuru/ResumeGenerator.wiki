@@ -94,7 +94,7 @@ Seasoned professionals with decades of deep experience face critical friction wh
 
 **User Story:** As a Data Architect, I want the system to flag and prioritize historical bullet points that contain quantified business metrics ($ or %), so that my highest-leverage achievements are never buried.
 
-## Module 2: Contextual Generation Engine (The Strategic Candidate)
+## **Module 2: Contextual Generation Engine (The Strategic Candidate)**
 **Epic - JD-Targeted Executive Resume Synthesis:**
 
 **User Story:** As a Strategic Candidate, I want to paste a target Job Description so that the AI can instantly generate a tailored, impact-driven resume that clears an 80%-85% ATS score baseline while maintaining my unique executive voice.
