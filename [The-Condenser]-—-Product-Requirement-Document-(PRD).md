@@ -1,4 +1,4 @@
-# [The Condenser] — Product Requirement Document (PRD)
+
 
 | Metadata | Details |
 | :--- | :--- |
