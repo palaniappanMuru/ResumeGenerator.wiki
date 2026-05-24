@@ -189,7 +189,7 @@ Each technology decision below includes a scored evaluation matrix against alter
 
 * **Recommendation: FastAPI (Python)**
   * *Rationale:* Matches the programming language of LangGraph. Native async capabilities allow real-time Server-Sent Events (SSE) streaming directly to the UI without separate polling systems.
-  * *Deployment:* AWS EC2 `t3.small` (~$17/month) or Render Starter ($19/month) for hosting the runtime containers.
+  * *Deployment:* AWS Lambda + API Gateway acting as the primary execution environment for the FastAPI backend (wrapped via Mangum or equivalent adapter)
 
 ---
 ## 4. Logging, Monitoring & Observability
