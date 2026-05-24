@@ -190,7 +190,7 @@ Each technology decision below includes a scored evaluation matrix against alter
 * **Recommendation: FastAPI (Python)**
   * *Rationale:* Matches the programming language of LangGraph. Native async capabilities allow real-time Server-Sent Events (SSE) streaming directly to the UI without separate polling systems.
   * *Deployment:* AWS Lambda + API Gateway acting as the primary execution environment for the FastAPI backend (wrapped via Mangum or equivalent adapter)
-
+                * All endpoints invoked via API Gateway HTTPS; cold start target <4.0 seconds for Python 3.12 runtime with minimal imports.
 ---
 ## 4. Logging, Monitoring & Observability
 
@@ -275,8 +275,94 @@ FastAPI events are piped directly to standard output as machine-readable JSON:
 | Total Neo4j relationships | ~2,000 edges | ~4,000 edges | Well within all tiers |
 
 ---
+## 7.Guardrail & Truth‑Bounding Implementation
+This section operationalizes the PRD’s 0% hallucination requirement by detailing how prompts, retrieval, and validation enforce strict grounding to the career graph.
 
-## 7. Complete Technology Stack Summary
+### 7.1 Grounded Retrieval Pattern
+All generative agents (Resume, Skill Gap, Pitch) follow a strict Graph‑First RAG pattern:
+
+1. The orchestrator issues a hybrid query to Neo4j combining:
+
+   * Cypher‑based structural traversal (companies → roles → projects → achievements).
+
+   * Native vector similarity via db.index.vector on skill and achievement embeddings.
+
+2. The retrieved context is converted into a normalized, machine‑readable schema (e.g., JSON array of {company, role, dates, metrics, skills, proof_of_work_ids}) passed into the LLM.
+
+3. The LLM is explicitly forbidden from using any facts not present in this context; missing information must be treated as unknown rather than inferred.
+
+### 7.2 System Prompt Guardrails
+Every agent’s system prompt includes non‑negotiable constraints aligned with the PRD:
+
+1. “You are strictly grounded to the user’s career graph. You must not invent company names, dates, job titles, or numerical metrics that are not present in the provided context.”
+
+2. “If the graph does not contain a required metric (e.g., revenue, percentage efficiencies), you must either:
+   * Use a placeholder token like [METRIC_MISSING], or
+   * Ask the user a clarifying follow‑up question before finalizing the output.”
+
+3. “Every experience bullet must contain at least one quantifiable outcome (e.g., revenue, cost, scale, or efficiency) drawn directly from the context when available, to maximize Quantified Achievement Density.”
+
+These constraints are implemented as shared, version‑controlled prompt templates to ensure consistency across agents.
+
+### 7.3 Post‑Generation Validation Layer
+After the LLM generates an output, a lightweight validator runs before the response is persisted or shown to the user:
+
+* **Entity validation:** Parse the generated text and extract all company names, role titles, and date ranges; verify each against the Neo4j graph. Any entity not present in the graph marks the run as invalid.
+
+* **Metric validation:** Verify that numerical metrics (e.g., “increased revenue by 30%”, “saved 00k”) correspond to stored metrics linked to the same project or company node.
+
+* **Guardrail behavior:**
+
+   * If any entity or metric fails validation, the generation is discarded and the agent re‑runs with stricter instructions, or the system asks the user  for missing data.
+
+  * The validator emits an audit record into PostgreSQL (or the ops DB) capturing which rule failed for observability.
+
+  * This validator enforces the PRD’s 0% hallucination KPI at the orchestration layer rather than relying solely on prompt discipline.
+
+### 7.4 ATS Critic‑Generator Loop
+The ATS floor requirement is implemented as a dedicated ATS Scorer sub‑agent wired into the LangGraph StateGraph:
+
+1.Resume Agent generates a first‑pass ATS‑optimized resume using Claude Sonnet 4.6.
+
+2.ATS Scorer Agent (LLM‑based critic) receives:
+
+ * The same JD.
+
+ * The generated resume.
+
+ * A structured list of required skills/keywords extracted from the JD.
+
+3.The ATS Scorer outputs a JSON object: {ats_score: 0–100, missing_keywords: [...], keyword_density: {...}}.
+
+4.If ats_score >= 85, the graph transitions to “Done”. If ats_score < 85, the orchestrator:
+
+ * Either triggers a second pass with explicit guidance to Sonnet (or escalates to Opus), including missing_keywords.
+
+ * Or invokes the Skill Gap Agent to generate an upskilling roadmap, depending on configuration.
+
+All ATS scores and decisions are traced via LangSmith for offline evaluation and tuning.
+
+### 7.5 Idempotent Ingestion 
+This section closes the PRD gaps around idempotent ingestion and local backups.
+
+7.5.1 Idempotent Ingestion
+The ingestion pipeline guarantees that uploading the same CV or LinkedIn export twice makes zero net changes to the graph.
+
+**File‑level de‑duplication:**
+
+   *Compute a stable hash (e.g., SHA‑256) of each uploaded file’s raw bytes and store it as a File node property in Neo4j and/or the ops DB.
+
+  *If the hash already exists, the ingestion pipeline short‑circuits and marks the upload as a no‑op.
+
+**Content‑level de‑duplication:**
+
+   *Normalized entities (projects, roles, achievements) have deterministic IDs composed from (company, role, start_date, end_date, normalized_title) to prevent duplicate nodes when content is structurally identical across CV versions.
+
+   *The ingestion agent uses Gemini Flash‑Lite for low‑cost deduplication and tagging to merge overlapping bullets instead of creating new nodes.
+
+
+---
+## 8. Complete Technology Stack Summary
 
 | Layer | Technology | Version / Tier | Rationale |
 | -- | -- | -- | -- |
